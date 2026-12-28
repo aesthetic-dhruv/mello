@@ -10,34 +10,39 @@
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#100c28;--bg2:#171138;--card:#1d1747;--line:#322a66;--text:#f4f2ff;--muted:#b9b3dd;--violet:#8b7cf6;--lav:#c4b5fd;--blue:#2c6bed}
 html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -5%,#3b2a8f 0,transparent 60%),radial-gradient(700px 420px at 5% 10%,#1d3a8a 0,transparent 55%),var(--bg);color:var(--text);line-height:1.6}
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -5%,#3b2a8f 0,transparent 60%),radial-gradient(700px 420px at 5% 10%,#1d3a8a 0,transparent 55%),var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;overflow-wrap:break-word}
+img{max-width:100%}
 a{color:var(--lav);text-decoration:none}
 a:hover{text-decoration:underline}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
 header{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(16,12,40,.78);border-bottom:1px solid var(--line);z-index:10}
 nav{display:flex;align-items:center;gap:14px;padding:14px 0}
-nav img{width:42px;height:42px;border-radius:12px;object-fit:cover}
+nav img{width:42px;height:42px;border-radius:12px;object-fit:cover;flex:none}
 .brand{font-size:1.35rem;font-weight:800;letter-spacing:.2px;color:var(--text)}
 nav .links{margin-left:auto;display:flex;gap:26px;align-items:center;font-weight:600}
-nav .links a{color:var(--muted)}
-.btn{display:inline-block;background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff!important;padding:15px 34px;border-radius:999px;font-weight:700;font-size:1.05rem;box-shadow:0 10px 30px rgba(99,82,230,.45);transition:transform .15s,box-shadow .15s}
+nav .links a{color:var(--muted);white-space:nowrap}
+.btn{display:inline-block;text-align:center;background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff!important;padding:15px 34px;border-radius:999px;font-weight:700;font-size:1.05rem;box-shadow:0 10px 30px rgba(99,82,230,.45);transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 14px 36px rgba(99,82,230,.6)}
 .btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--text)!important}
 .hero{text-align:center;padding:84px 0 64px}
 .hero img.logo{width:172px;height:172px;border-radius:42px;object-fit:cover;box-shadow:0 24px 70px rgba(124,92,255,.5);border:1px solid var(--line)}
 .eyebrow{margin-top:30px;text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700;color:var(--lav)}
-h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.08;font-weight:850;margin:12px 0 18px}
+h1{font-size:clamp(2.4rem,9vw,4.4rem);line-height:1.08;font-weight:850;margin:12px 0 18px}
 h1 .grad{background:linear-gradient(90deg,var(--lav),var(--violet),#6ea8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{max-width:680px;margin:0 auto 34px;color:var(--muted);font-size:1.18rem}
 .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.note{margin-top:16px;color:var(--muted);font-size:.92rem}
-.pill{display:inline-block;margin-top:18px;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(29,23,71,.75);color:var(--lav);font-size:.9rem;font-weight:600}
-.pill .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:8px}
+.latest{max-width:760px;margin:26px auto 0;background:rgba(29,23,71,.75);border:1px solid var(--line);border-radius:20px;padding:18px 20px;text-align:left}
+.latest-head{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1rem;margin-bottom:14px}
+.latest-head .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;flex:none}
+.latest-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.latest-item{background:rgba(16,12,40,.55);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
+.latest-item .k{display:block;font-size:.72rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.latest-item .v{display:block;font-weight:700;font-size:.96rem;color:var(--text);overflow-wrap:anywhere}
 section{padding:64px 0}
-h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;text-align:center;margin-bottom:12px}
+h2{font-size:clamp(1.65rem,6vw,2.5rem);font-weight:800;text-align:center;margin-bottom:12px;line-height:1.2}
 .sub{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 42px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-.card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:28px;transition:transform .15s,border-color .15s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
+.card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:28px;min-width:0;transition:transform .15s,border-color .15s}
 .card:hover{transform:translateY(-4px);border-color:var(--violet)}
 .icon{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:1.45rem;background:linear-gradient(135deg,rgba(139,124,246,.35),rgba(44,107,237,.35));border:1px solid var(--line);margin-bottom:16px}
 .card h3{font-size:1.16rem;margin-bottom:8px}
@@ -47,7 +52,35 @@ h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;text-align:center;margin-b
 .credit strong{color:var(--text)}
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.92rem}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-@media(max-width:640px){nav .links a{display:none}.hero{padding-top:52px}.credit{padding:30px 22px}}
+@media(max-width:720px){
+.wrap{padding:0 18px}
+nav{gap:10px;padding:12px 0}
+nav img{width:36px;height:36px;border-radius:10px}
+.brand{font-size:1.2rem}
+nav .links{gap:16px;font-size:.92rem}
+.hero{padding:44px 0 48px}
+.hero img.logo{width:128px;height:128px;border-radius:32px}
+.eyebrow{margin-top:22px;letter-spacing:2px;font-size:.7rem}
+.lead{font-size:1.02rem;margin-bottom:26px}
+.cta{flex-direction:column;align-items:stretch;max-width:340px;margin:0 auto}
+.btn{width:100%;padding:14px 20px;font-size:1rem}
+.latest{padding:16px;margin-top:22px}
+.latest-grid{grid-template-columns:1fr 1fr;gap:10px}
+section{padding:44px 0}
+.sub{margin-bottom:30px;font-size:.98rem}
+.grid{gap:14px}
+.card{padding:22px}
+.credit{padding:28px 20px}
+footer{padding:26px 0}
+footer .wrap{flex-direction:column;text-align:center;justify-content:center}
+}
+@media(max-width:400px){
+nav .links a[href="#credit"]{display:none}
+.latest-grid{grid-template-columns:1fr}
+.latest-item{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.latest-item .k{margin-bottom:0}
+.latest-item .v{text-align:right}
+}
 </style>
 </head>
 <body>
@@ -63,8 +96,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
 <h1>Meet <span class="grad">Mello</span></h1>
 <p class="lead">A calm, private messenger for your everyday conversations — built on the trusted foundation of Molly and Signal, with a friendlier way in and a few thoughtful extras.</p>
 <div class="cta"><a class="btn dl ver" download href="https://github.com/aesthetic-dhruv/mollyim-android/releases/download/nightly/Molly-nightly.apk">⬇ Download latest version</a><a class="btn ghost" href="#features">Explore features</a></div>
-
-<div><span class="pill" id="latest"><span class="dot"></span>Checking the latest version…</span></div>
+<div class="latest" id="latest"><div class="latest-head"><span class="dot"></span>Latest version</div><p style="color:var(--muted)">Checking the latest version…</p></div>
 </div>
 <section id="features"><div class="wrap">
 <h2>Everything you need, nothing you don't</h2>
@@ -90,7 +122,8 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
 </div></footer>
 <script>
 (function(){
-  var dlBtn=document.querySelector('a.dl');if(dlBtn){dlBtn.addEventListener('click',function(e){e.preventDefault();var f=document.createElement('iframe');f.style.display='none';f.src=dlBtn.href;document.body.appendChild(f);setTimeout(function(){f.remove();},60000);});}var API='https://api.github.com/repos/aesthetic-dhruv/mollyim-android/releases/tags/nightly';
+  var dlBtn=document.querySelector('a.dl');if(dlBtn){dlBtn.addEventListener('click',function(e){e.preventDefault();var f=document.createElement('iframe');f.style.display='none';f.src=dlBtn.href;document.body.appendChild(f);setTimeout(function(){f.remove();},60000);});}
+  var API='https://api.github.com/repos/aesthetic-dhruv/mollyim-android/releases/tags/nightly';
   fetch(API,{headers:{'Accept':'application/vnd.github+json'}})
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
     .then(function(rel){
@@ -106,15 +139,22 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
       }
       var when=new Date((apk&&apk.updated_at)||rel.published_at);
       var dateStr=when.toLocaleString(undefined,{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
-      var size=apk?(' · '+(apk.size/1048576).toFixed(1)+' MB'):'';
+      var size=apk?((apk.size/1048576).toFixed(1)+' MB'):'—';
       var m=(rel.target_commitish||'').match(/^[0-9a-f]{40}$/i)||(rel.body||'').match(/[0-9a-f]{40}/i);
       var sha=m?m[0]:null;
-      var commit=sha?(' · build '+sha.slice(0,7)):'';
+      function item(k,v){return '<div class="latest-item"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>';}
       function show(version){
-        var v=version?('v'+version+' · '):'';
-        var label='Latest version: '+v+'Nightly · updated '+dateStr+size+commit;
         var el=document.getElementById('latest');
-        if(el)el.innerHTML='<span class="dot"></span>'+label;
+        if(el){
+          el.innerHTML='<div class="latest-head"><span class="dot"></span>Latest version</div>'
+            +'<div class="latest-grid">'
+            +item('Version',version?('v'+version):'Nightly')
+            +item('Channel','Nightly')
+            +item('Updated',dateStr)
+            +item('Size',size)
+            +item('Build',sha?sha.slice(0,7):'—')
+            +'</div>';
+        }
         if(version){
           var btns=document.querySelectorAll('a.ver');
           for(var k=0;k<btns.length;k++)btns[k].textContent='⬇ Download v'+version;
@@ -134,7 +174,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
     })
     .catch(function(){
       var el=document.getElementById('latest');
-      if(el)el.innerHTML='<span class="dot"></span>Latest version: Nightly build';
+      if(el)el.innerHTML='<div class="latest-head"><span class="dot"></span>Latest version</div><p style="color:var(--muted)">Nightly build</p>';
     });
 })();
 </script>
