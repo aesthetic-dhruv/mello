@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mello — Private messaging, made mellow</title>
+<meta name="description" content="Mello is a private messenger based on Molly and Signal, with email and number login, a secret code, Mimo AI, auto-update, screenshots allowed, and handles.">
+<link rel="icon" href="media-generation-keep-this-exact-logo-design-an-0-0de2225c-ebcc-447a-80cd-1b37acdb87d9.webp">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#100c28;--bg2:#171138;--card:#1d1747;--line:#322a66;--text:#f4f2ff;--muted:#b9b3dd;--violet:#8b7cf6;--lav:#c4b5fd;--blue:#2c6bed}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -5%,#3b2a8f 0,transparent 60%),radial-gradient(700px 420px at 5% 10%,#1d3a8a 0,transparent 55%),var(--bg);color:var(--text);line-height:1.6}
+a{color:var(--lav);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;backdrop-filter:blur(14px);background:rgba(16,12,40,.78);border-bottom:1px solid var(--line);z-index:10}
+nav{display:flex;align-items:center;gap:14px;padding:14px 0}
+nav img{width:42px;height:42px;border-radius:12px;object-fit:cover}
+.brand{font-size:1.35rem;font-weight:800;letter-spacing:.2px;color:var(--text)}
+nav .links{margin-left:auto;display:flex;gap:26px;align-items:center;font-weight:600}
+nav .links a{color:var(--muted)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff!important;padding:13px 28px;border-radius:999px;font-weight:700;box-shadow:0 10px 30px rgba(99,82,230,.45);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 14px 36px rgba(99,82,230,.6)}
+.btn.small{padding:9px 20px}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--text)!important}
+.hero{text-align:center;padding:84px 0 64px}
+.hero img.logo{width:172px;height:172px;border-radius:42px;object-fit:cover;box-shadow:0 24px 70px rgba(124,92,255,.5);border:1px solid var(--line)}
+.eyebrow{margin-top:30px;text-transform:uppercase;letter-spacing:3px;font-size:.78rem;font-weight:700;color:var(--lav)}
+h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.08;font-weight:850;margin:12px 0 18px}
+h1 .grad{background:linear-gradient(90deg,var(--lav),var(--violet),#6ea8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:680px;margin:0 auto 34px;color:var(--muted);font-size:1.18rem}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.note{margin-top:16px;color:var(--muted);font-size:.92rem}
+section{padding:64px 0}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;text-align:center;margin-bottom:12px}
+.sub{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 42px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{background:linear-gradient(160deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:28px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-4px);border-color:var(--violet)}
+.icon{width:52px;height:52px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:1.45rem;background:linear-gradient(135deg,rgba(139,124,246,.35),rgba(44,107,237,.35));border:1px solid var(--line);margin-bottom:16px}
+.card h3{font-size:1.16rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.98rem}
+.credit{background:linear-gradient(160deg,#221a55,#151038);border:1px solid var(--line);border-radius:24px;padding:44px;text-align:center}
+.credit p{color:var(--muted);max-width:720px;margin:0 auto 14px}
+.credit strong{color:var(--text)}
+.download{text-align:center;padding:72px 0 84px}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+@media(max-width:640px){nav .links a:not(.btn){display:none}.hero{padding-top:52px}.credit{padding:30px 22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<img src="media-generation-keep-this-exact-logo-design-an-0-0de2225c-ebcc-447a-80cd-1b37acdb87d9.webp" alt="Mello logo">
+<a class="brand" href="#">Mello</a>
+<div class="links"><a href="#features">Features</a><a href="#credit">Credit</a><a href="https://github.com/aesthetic-dhruv/mollyim-android">Source</a><a class="btn small" href="https://github.com/aesthetic-dhruv/mollyim-android/releases/tag/nightly">Download</a></div>
+</nav></div></header>
+<main>
+<div class="wrap hero">
+<img class="logo" src="media-generation-keep-this-exact-logo-design-an-0-0de2225c-ebcc-447a-80cd-1b37acdb87d9.webp" alt="Mello logo">
+<p class="eyebrow">Private messaging, made mellow</p>
+<h1>Meet <span class="grad">Mello</span></h1>
+<p class="lead">A calm, private messenger for your everyday conversations — built on the trusted foundation of Molly and Signal, with a friendlier way in and a few thoughtful extras.</p>
+<div class="cta"><a class="btn" href="https://github.com/aesthetic-dhruv/mollyim-android/releases/tag/nightly">⬇ Download Mello (Nightly)</a><a class="btn ghost" href="#features">Explore features</a></div>
+<p class="note">Android nightly build · Free and open source</p>
+</div>
+<section id="features"><div class="wrap">
+<h2>Everything you need, nothing you don't</h2>
+<p class="sub">Mello keeps the strong privacy of its roots and adds the touches that make messaging feel effortless.</p>
+<div class="grid">
+<div class="card"><div class="icon">✉️</div><h3>Email + number login</h3><p>Sign in your way — with your email address or your phone number. No fuss, just a smooth start to your conversations.</p></div>
+<div class="card"><div class="icon">🔐</div><h3>Secret code</h3><p>An extra layer of protection for your account. Your secret code helps keep your chats yours, and only yours.</p></div>
+<div class="card"><div class="icon">✨</div><h3>Mimo AI</h3><p>Meet Mimo, Mello's built-in AI assistant — ready to help you draft, summarise and get things done right inside the app.</p></div>
+<div class="card"><div class="icon">🔄</div><h3>Auto-update</h3><p>Mello keeps itself up to date automatically, so you always have the latest features and fixes without lifting a finger.</p></div>
+<div class="card"><div class="icon">📸</div><h3>Screenshots allowed</h3><p>Capture and share the moments that matter. Mello doesn't block your screenshots — your screen, your choice.</p></div>
+<div class="card"><div class="icon">@</div><h3>Your own handle</h3><p>Claim a handle that's unmistakably you, and share it so people can find and message you with ease.</p></div>
+</div>
+</div></section>
+<section id="credit"><div class="wrap"><div class="credit">
+<h2>Built on great foundations</h2>
+<p><strong>Mello is based on <a href="https://molly.im">Molly</a>, which is based on <a href="https://signal.org">Signal</a>.</strong></p>
+<p>Full credit to the Molly and Signal teams and their open-source communities — Mello stands on their work, and their commitment to private, secure communication is what makes this app possible. Mello is an independent project and is not affiliated with or endorsed by Molly or Signal.</p>
+</div></div></section>
+<div class="wrap download">
+<h2>Ready to get mellow?</h2>
+<p class="sub">Grab the latest nightly build and start chatting privately today.</p>
+<a class="btn" href="https://github.com/aesthetic-dhruv/mollyim-android/releases/tag/nightly">⬇ Download the Nightly Release</a>
+</div>
+</main>
+<footer><div class="wrap">
+<span>© 2026 Mello · Made by Raj</span>
+<span>Based on <a href="https://molly.im">Molly</a> / <a href="https://signal.org">Signal</a> · <a href="https://github.com/aesthetic-dhruv/mollyim-android">Source code</a></span>
+</div></footer>
+</body>
+</html>
