@@ -107,7 +107,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
       var when=new Date((apk&&apk.updated_at)||rel.published_at);
       var dateStr=when.toLocaleString(undefined,{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
       var size=apk?(' · '+(apk.size/1048576).toFixed(1)+' MB'):'';
-      var m=(rel.body||'').match(/[0-9a-f]{40}/i);
+      var m=(rel.target_commitish||'').match(/^[0-9a-f]{40}$/i)||(rel.body||'').match(/[0-9a-f]{40}/i);
       var sha=m?m[0]:null;
       var commit=sha?(' · build '+sha.slice(0,7)):'';
       function show(version){
