@@ -34,7 +34,7 @@ h1 .grad{background:linear-gradient(90deg,var(--lav),var(--violet),#6ea8ff);-web
 .latest{max-width:760px;margin:26px auto 0;background:rgba(29,23,71,.75);border:1px solid var(--line);border-radius:20px;padding:18px 20px;text-align:left}
 .latest-head{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1rem;margin-bottom:14px}
 .latest-head .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;flex:none}
-.latest-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.latest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .latest-item{background:rgba(16,12,40,.55);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
 .latest-item .k{display:block;font-size:.72rem;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
 .latest-item .v{display:block;font-weight:700;font-size:.96rem;color:var(--text);overflow-wrap:anywhere}
@@ -138,7 +138,7 @@ nav .links a[href="#credit"]{display:none}
         for(var j=0;j<links.length;j++)links[j].href=apk.browser_download_url;
       }
       var when=new Date((apk&&apk.updated_at)||rel.published_at);
-      var dateStr=when.toLocaleString(undefined,{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+      var dateStr=when.toLocaleString(undefined,{day:'numeric',month:'short',year:'numeric'});
       var size=apk?((apk.size/1048576).toFixed(1)+' MB'):'—';
       var m=(rel.target_commitish||'').match(/^[0-9a-f]{40}$/i)||(rel.body||'').match(/[0-9a-f]{40}/i);
       var sha=m?m[0]:null;
@@ -149,10 +149,10 @@ nav .links a[href="#credit"]{display:none}
           el.innerHTML='<div class="latest-head"><span class="dot"></span>Latest version</div>'
             +'<div class="latest-grid">'
             +item('Version',version?('v'+version):'Nightly')
-            +item('Channel','Nightly')
+            
             +item('Updated',dateStr)
             +item('Size',size)
-            +item('Build',sha?sha.slice(0,7):'—')
+            
             +'</div>';
         }
         if(version){
