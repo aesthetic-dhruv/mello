@@ -32,6 +32,8 @@ h1 .grad{background:linear-gradient(90deg,var(--lav),var(--violet),#6ea8ff);-web
 .lead{max-width:680px;margin:0 auto 34px;color:var(--muted);font-size:1.18rem}
 .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .note{margin-top:16px;color:var(--muted);font-size:.92rem}
+.pill{display:inline-block;margin-top:18px;padding:8px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(29,23,71,.75);color:var(--lav);font-size:.9rem;font-weight:600}
+.pill .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ade80;margin-right:8px}
 section{padding:64px 0}
 h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;text-align:center;margin-bottom:12px}
 .sub{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 42px}
@@ -45,6 +47,7 @@ h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;text-align:center;margin-b
 .credit p{color:var(--muted);max-width:720px;margin:0 auto 14px}
 .credit strong{color:var(--text)}
 .download{text-align:center;padding:72px 0 84px}
+.download .sub{margin-bottom:26px}
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.92rem}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 @media(max-width:640px){nav .links a:not(.btn){display:none}.hero{padding-top:52px}.credit{padding:30px 22px}}
@@ -54,7 +57,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
 <header><div class="wrap"><nav>
 <img src="media-generation-keep-this-exact-logo-design-an-0-0de2225c-ebcc-447a-80cd-1b37acdb87d9.webp" alt="Mello logo">
 <a class="brand" href="#">Mello</a>
-<div class="links"><a href="#features">Features</a><a href="#credit">Credit</a><a href="https://github.com/aesthetic-dhruv/mollyim-android">Source</a><a class="btn small" href="https://github.com/aesthetic-dhruv/mollyim-android/releases/tag/nightly">Download</a></div>
+<div class="links"><a href="#features">Features</a><a href="#credit">Credit</a><a href="https://github.com/aesthetic-dhruv/mollyim-android">Source</a><a class="btn small dl" href="https://github.com/aesthetic-dhruv/mollyim-android/releases/download/nightly/Molly-nightly.apk">Download</a></div>
 </nav></div></header>
 <main>
 <div class="wrap hero">
@@ -62,8 +65,9 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
 <p class="eyebrow">Private messaging, made mellow</p>
 <h1>Meet <span class="grad">Mello</span></h1>
 <p class="lead">A calm, private messenger for your everyday conversations — built on the trusted foundation of Molly and Signal, with a friendlier way in and a few thoughtful extras.</p>
-<div class="cta"><a class="btn" href="https://github.com/aesthetic-dhruv/mollyim-android/releases/tag/nightly">⬇ Download Mello (Nightly)</a><a class="btn ghost" href="#features">Explore features</a></div>
-<p class="note">Android nightly build · Free and open source</p>
+<div class="cta"><a class="btn dl" href="https://github.com/aesthetic-dhruv/mollyim-android/releases/download/nightly/Molly-nightly.apk">⬇ Download Mello APK</a><a class="btn ghost" href="#features">Explore features</a></div>
+<p class="note">Android nightly build · Free and open source · Direct APK download</p>
+<div><span class="pill" id="latest"><span class="dot"></span>Checking the latest version…</span></div>
 </div>
 <section id="features"><div class="wrap">
 <h2>Everything you need, nothing you don't</h2>
@@ -84,13 +88,46 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
 </div></div></section>
 <div class="wrap download">
 <h2>Ready to get mellow?</h2>
-<p class="sub">Grab the latest nightly build and start chatting privately today.</p>
-<a class="btn" href="https://github.com/aesthetic-dhruv/mollyim-android/releases/tag/nightly">⬇ Download the Nightly Release</a>
+<p class="sub" id="latest2">Grab the latest nightly build and start chatting privately today.</p>
+<a class="btn dl" href="https://github.com/aesthetic-dhruv/mollyim-android/releases/download/nightly/Molly-nightly.apk">⬇ Download the Latest APK</a>
 </div>
 </main>
 <footer><div class="wrap">
 <span>© 2026 Mello · Made by Raj</span>
 <span>Based on <a href="https://molly.im">Molly</a> / <a href="https://signal.org">Signal</a> · <a href="https://github.com/aesthetic-dhruv/mollyim-android">Source code</a></span>
 </div></footer>
+<script>
+(function(){
+  var API='https://api.github.com/repos/aesthetic-dhruv/mollyim-android/releases/tags/nightly';
+  fetch(API,{headers:{'Accept':'application/vnd.github+json'}})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(function(rel){
+      var assets=rel.assets||[];
+      var apk=null;
+      for(var i=0;i<assets.length;i++){
+        var n=assets[i].name.toLowerCase();
+        if(n.endsWith('.apk')&&n.indexOf('code')===-1){apk=assets[i];break;}
+      }
+      if(apk&&apk.browser_download_url){
+        var links=document.querySelectorAll('a.dl');
+        for(var j=0;j<links.length;j++)links[j].href=apk.browser_download_url;
+      }
+      var when=new Date((apk&&apk.updated_at)||rel.published_at);
+      var dateStr=when.toLocaleString(undefined,{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+      var size=apk?(' · '+(apk.size/1048576).toFixed(1)+' MB'):'';
+      var m=(rel.body||'').match(/[0-9a-f]{40}/i);
+      var commit=m?(' · build '+m[0].slice(0,7)):'';
+      var label='Latest version: Nightly · updated '+dateStr+size+commit;
+      var el=document.getElementById('latest');
+      if(el)el.innerHTML='<span class="dot"></span>'+label;
+      var el2=document.getElementById('latest2');
+      if(el2)el2.textContent=label+'. Tap below and the APK downloads directly.';
+    })
+    .catch(function(){
+      var el=document.getElementById('latest');
+      if(el)el.innerHTML='<span class="dot"></span>Latest version: Nightly build';
+    });
+})();
+</script>
 </body>
 </html>
