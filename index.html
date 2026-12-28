@@ -20,9 +20,8 @@ nav img{width:42px;height:42px;border-radius:12px;object-fit:cover}
 .brand{font-size:1.35rem;font-weight:800;letter-spacing:.2px;color:var(--text)}
 nav .links{margin-left:auto;display:flex;gap:26px;align-items:center;font-weight:600}
 nav .links a{color:var(--muted)}
-.btn{display:inline-block;background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff!important;padding:13px 28px;border-radius:999px;font-weight:700;box-shadow:0 10px 30px rgba(99,82,230,.45);transition:transform .15s,box-shadow .15s}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff!important;padding:15px 34px;border-radius:999px;font-weight:700;font-size:1.05rem;box-shadow:0 10px 30px rgba(99,82,230,.45);transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 14px 36px rgba(99,82,230,.6)}
-.btn.small{padding:9px 20px}
 .btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--text)!important}
 .hero{text-align:center;padding:84px 0 64px}
 .hero img.logo{width:172px;height:172px;border-radius:42px;object-fit:cover;box-shadow:0 24px 70px rgba(124,92,255,.5);border:1px solid var(--line)}
@@ -46,18 +45,16 @@ h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;text-align:center;margin-b
 .credit{background:linear-gradient(160deg,#221a55,#151038);border:1px solid var(--line);border-radius:24px;padding:44px;text-align:center}
 .credit p{color:var(--muted);max-width:720px;margin:0 auto 14px}
 .credit strong{color:var(--text)}
-.download{text-align:center;padding:72px 0 84px}
-.download .sub{margin-bottom:26px}
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.92rem}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-@media(max-width:640px){nav .links a:not(.btn){display:none}.hero{padding-top:52px}.credit{padding:30px 22px}}
+@media(max-width:640px){nav .links a{display:none}.hero{padding-top:52px}.credit{padding:30px 22px}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
 <img src="media-generation-keep-this-exact-logo-design-an-0-0de2225c-ebcc-447a-80cd-1b37acdb87d9.webp" alt="Mello logo">
 <a class="brand" href="#">Mello</a>
-<div class="links"><a href="#features">Features</a><a href="#credit">Credit</a><a href="https://github.com/aesthetic-dhruv/mollyim-android">Source</a><a class="btn small dl" href="https://github.com/aesthetic-dhruv/mollyim-android/releases/download/nightly/Molly-nightly.apk">Download</a></div>
+<div class="links"><a href="#features">Features</a><a href="#credit">Credit</a><a href="https://github.com/aesthetic-dhruv/mollyim-android">Source</a></div>
 </nav></div></header>
 <main>
 <div class="wrap hero">
@@ -65,8 +62,8 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
 <p class="eyebrow">Private messaging, made mellow</p>
 <h1>Meet <span class="grad">Mello</span></h1>
 <p class="lead">A calm, private messenger for your everyday conversations — built on the trusted foundation of Molly and Signal, with a friendlier way in and a few thoughtful extras.</p>
-<div class="cta"><a class="btn dl" href="https://github.com/aesthetic-dhruv/mollyim-android/releases/download/nightly/Molly-nightly.apk">⬇ Download Mello APK</a><a class="btn ghost" href="#features">Explore features</a></div>
-<p class="note">Android nightly build · Free and open source · Direct APK download</p>
+<div class="cta"><a class="btn dl ver" href="https://github.com/aesthetic-dhruv/mollyim-android/releases/download/nightly/Molly-nightly.apk">⬇ Download latest version</a><a class="btn ghost" href="#features">Explore features</a></div>
+<p class="note">Android · Free and open source · The APK downloads directly</p>
 <div><span class="pill" id="latest"><span class="dot"></span>Checking the latest version…</span></div>
 </div>
 <section id="features"><div class="wrap">
@@ -86,11 +83,6 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
 <p><strong>Mello is based on <a href="https://molly.im">Molly</a>, which is based on <a href="https://signal.org">Signal</a>.</strong></p>
 <p>Full credit to the Molly and Signal teams and their open-source communities — Mello stands on their work, and their commitment to private, secure communication is what makes this app possible. Mello is an independent project and is not affiliated with or endorsed by Molly or Signal.</p>
 </div></div></section>
-<div class="wrap download">
-<h2>Ready to get mellow?</h2>
-<p class="sub" id="latest2">Grab the latest nightly build and start chatting privately today.</p>
-<a class="btn dl" href="https://github.com/aesthetic-dhruv/mollyim-android/releases/download/nightly/Molly-nightly.apk">⬇ Download the Latest APK</a>
-</div>
 </main>
 <footer><div class="wrap">
 <span>© 2026 Mello · Made by Raj</span>
@@ -116,12 +108,29 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-con
       var dateStr=when.toLocaleString(undefined,{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
       var size=apk?(' · '+(apk.size/1048576).toFixed(1)+' MB'):'';
       var m=(rel.body||'').match(/[0-9a-f]{40}/i);
-      var commit=m?(' · build '+m[0].slice(0,7)):'';
-      var label='Latest version: Nightly · updated '+dateStr+size+commit;
-      var el=document.getElementById('latest');
-      if(el)el.innerHTML='<span class="dot"></span>'+label;
-      var el2=document.getElementById('latest2');
-      if(el2)el2.textContent=label+'. Tap below and the APK downloads directly.';
+      var sha=m?m[0]:null;
+      var commit=sha?(' · build '+sha.slice(0,7)):'';
+      function show(version){
+        var v=version?('v'+version+' · '):'';
+        var label='Latest version: '+v+'Nightly · updated '+dateStr+size+commit;
+        var el=document.getElementById('latest');
+        if(el)el.innerHTML='<span class="dot"></span>'+label;
+        if(version){
+          var btns=document.querySelectorAll('a.ver');
+          for(var k=0;k<btns.length;k++)btns[k].textContent='⬇ Download v'+version;
+        }
+      }
+      show(null);
+      if(sha){
+        fetch('https://raw.githubusercontent.com/aesthetic-dhruv/mollyim-android/'+sha+'/app/build.gradle.kts')
+          .then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+          .then(function(txt){
+            var vm=txt.match(/canonicalVersionName\s*=\s*"([0-9]+\.[0-9]+\.[0-9]+)"/);
+            var rm=txt.match(/mollyRevision\s*=\s*(\d+)/);
+            if(vm)show(vm[1]+(rm?('-'+rm[1]):''));
+          })
+          .catch(function(){});
+      }
     })
     .catch(function(){
       var el=document.getElementById('latest');
