@@ -52,7 +52,7 @@ h2{font-size:clamp(1.65rem,6vw,2.5rem);font-weight:800;text-align:center;margin-
 .credit strong{color:var(--text)}
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.92rem}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-@media(max-width:720px){
+@media(max-width:768px){
 .wrap{padding:0 24px}
 nav{gap:10px;padding:12px 0}
 nav img{width:36px;height:36px;border-radius:10px}
@@ -81,13 +81,13 @@ nav .links a[href="#credit"]{display:none}
 .latest-item .k{margin-bottom:0}
 .latest-item .v{text-align:right}
 }
-</style>
+.menu-btn{display:none;background:rgba(29,23,71,.9);border:1px solid var(--line);color:var(--text);padding:9px 18px;border-radius:999px;font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit} .menu{display:none} @media(max-width:768px){ nav{position:relative} nav .links{display:none} .menu-btn{display:block;margin-left:auto} .menu{position:absolute;top:calc(100% + 10px);right:0;min-width:190px;background:#1d1747;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 18px 44px rgba(0,0,0,.5);z-index:20} .menu.open{display:flex;flex-direction:column;gap:2px} .menu a{padding:11px 14px;color:var(--text);font-weight:600;border-radius:10px} .menu a:hover{background:rgba(139,124,246,.18);text-decoration:none} .hero{text-align:left} .hero img.logo{display:block} .eyebrow{margin-top:24px} h1{margin:10px 0 14px} .lead{margin:0 0 26px} .cta{margin:0 0 26px;gap:12px;max-width:none} .latest{margin-top:0} } </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
 <img src="media-generation-keep-this-exact-logo-design-an-0-0de2225c-ebcc-447a-80cd-1b37acdb87d9.webp" alt="Mello logo">
 <a class="brand" href="#">Mello</a>
-<div class="links"><a href="#features">Features</a><a href="#credit">Credit</a><a href="https://github.com/aesthetic-dhruv/mollyim-android">Source</a></div>
+<div class="links"><a href="#features">Features</a><a href="#credit">Credit</a><a href="https://github.com/aesthetic-dhruv/mollyim-android">Source</a></div><button class="menu-btn" id="menuBtn" aria-haspopup="true" aria-expanded="false">Menu ▾</button><div class="menu" id="menu"><a href="#features">Features</a><a href="#credit">Credit</a><a href="https://github.com/aesthetic-dhruv/mollyim-android">Source</a></div>
 </nav></div></header>
 <main>
 <div class="wrap hero">
@@ -122,7 +122,7 @@ nav .links a[href="#credit"]{display:none}
 </div></footer>
 <script>
 (function(){
-  var dlBtn=document.querySelector('a.dl');if(dlBtn){dlBtn.addEventListener('click',function(e){e.preventDefault();var f=document.createElement('iframe');f.style.display='none';f.src=dlBtn.href;document.body.appendChild(f);setTimeout(function(){f.remove();},60000);});}
+  var mb=document.getElementById('menuBtn'),mn=document.getElementById('menu');if(mb&&mn){mb.addEventListener('click',function(){var open=mn.classList.toggle('open');mb.setAttribute('aria-expanded',open);});mn.addEventListener('click',function(){mn.classList.remove('open');mb.setAttribute('aria-expanded','false');});}var dlBtn=document.querySelector('a.dl');if(dlBtn){dlBtn.addEventListener('click',function(e){e.preventDefault();var f=document.createElement('iframe');f.style.display='none';f.src=dlBtn.href;document.body.appendChild(f);setTimeout(function(){f.remove();},60000);});}
   var API='https://api.github.com/repos/aesthetic-dhruv/mollyim-android/releases/tags/nightly';
   fetch(API,{headers:{'Accept':'application/vnd.github+json'}})
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
